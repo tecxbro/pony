@@ -4,23 +4,18 @@
 
 - This folder is the PONY installer and bundled skill. Read `README.md` for the teammate-facing overview.
 - When asked to set up PONY, perform the setup in this chat; the salesperson should not need to operate the terminal or author JSON.
-- Use the current agent's identity to select Codex or Claude Code. Ask only if the target agent is unknown; install both only when requested.
+- Use the agent-neutral installation command; no agent-name choice is required.
 - Keep the bundled UI and original skills intact. Create demos in a separate working directory.
 
 ## Install PONY
 
 - Check Node 22.12+ and npm with `node --version` and `npm --version`. Report a missing prerequisite and follow the host's installation permissions.
-- Run the matching command from this folder:
-
-| Target | Command |
-| --- | --- |
-| Codex | `node bin/pony.mjs install --agent codex` |
-| Claude Code | `node bin/pony.mjs install --agent claude` |
-| Both, when requested | `node bin/pony.mjs install --agent both` |
+- Run `node bin/pony.mjs install` from this folder, or `npx --yes github:tecxbro/pony install` without a clone.
+- The installer uses the shared skills location and detects existing compatibility locations. Use `--skills-dir <directory>` if the host requires another skills directory.
 
 - The installer prints the installed skill directory. Read its `SKILL.md` and use that directory for the next step.
 - If PONY is already installed, inspect the existing version and preserve it; the installer refuses overwrites. Do not delete an existing skill to bypass that protection.
-- Future chats may need the agent to reopen before `$pony` (Codex) or `/pony` (Claude Code) appears. Continue setup now by reading the installed skill directly.
+- Future chats may need the agent to reopen before PONY appears in its skill selector. Continue setup now by reading the installed skill directly; native auto-discovery varies by host.
 
 ## Prepare the demo workspace
 

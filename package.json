@@ -1,7 +1,7 @@
 {
   "name": "pony",
   "version": "0.1.0",
-  "description": "PONY 0.1 — installable demo-making skills for sales teams using Codex and Claude Code",
+  "description": "PONY 0.1 — installable demo-making skills for sales teams using coding agents",
   "private": true,
   "repository": { "type": "git", "url": "https://github.com/tecxbro/pony.git" },
   "homepage": "https://github.com/tecxbro/pony#readme",

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { after, before, test } from "node:test";
 
 const here = fileURLToPath(new URL("../", import.meta.url));
@@ -48,14 +48,24 @@ test("packed kit preserves every source byte and excludes private/CRM areas", as
   assert.equal(metadata.version, "0.1.0");
 });
 
-test("installs a complete skill for either agent without replacing existing work", async () => {
-  for (const agent of ["codex", "claude"]) {
-    const directory = path.join(scratch, `${agent}-skills`);
-    run(process.execPath, [path.join(packed, "bin/pony.mjs"), "install", "--agent", agent, "--skills-dir", directory]);
+test("agent-neutral installation detects compatibility locations and supports custom directories", async () => {
+  const { installationTargets } = await import(pathToFileURL(path.join(packed, "bin/targets.mjs")));
+  const userDirectory = path.join(scratch, "test-user");
+  assert.deepEqual(await installationTargets({ userDirectory }), [path.join(userDirectory, ".agents/skills/pony")]);
+  await mkdir(path.join(userDirectory, ".claude"), { recursive: true });
+  assert.deepEqual(await installationTargets({ userDirectory }), [path.join(userDirectory, ".agents/skills/pony"), path.join(userDirectory, ".claude/skills/pony")]);
+  assert.deepEqual(await installationTargets({ skillsDir: path.join(scratch, "custom-skills"), userDirectory }), [path.join(scratch, "custom-skills/pony")]);
+});
+
+test("installs without an agent name and preserves explicit-target compatibility", async () => {
+  for (const agent of [undefined, "codex", "claude"]) {
+    const directory = path.join(scratch, `${agent ?? "generic"}-skills`);
+    const target = agent ? ["--agent", agent] : [];
+    run(process.execPath, [path.join(packed, "bin/pony.mjs"), "install", ...target, "--skills-dir", directory]);
     assert.ok((await readFile(path.join(directory, "pony/SKILL.md"), "utf8")).includes("name: pony"));
     const sentinel = path.join(directory, "pony/preserve.txt");
     await writeFile(sentinel, "existing work");
-    const repeat = spawnSync(process.execPath, [path.join(packed, "bin/pony.mjs"), "install", "--agent", agent, "--skills-dir", directory], { encoding: "utf8" });
+    const repeat = spawnSync(process.execPath, [path.join(packed, "bin/pony.mjs"), "install", ...target, "--skills-dir", directory], { encoding: "utf8" });
     assert.notEqual(repeat.status, 0);
     assert.equal(await readFile(sentinel, "utf8"), "existing work");
   }

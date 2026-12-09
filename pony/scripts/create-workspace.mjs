@@ -12,7 +12,7 @@ async function main() {
 
 Usage: node <PONY-skill>/scripts/create-workspace.mjs <new-directory>
 
-Then cd into the workspace, run npm ci, and ask Codex or Claude to make a demo.
+Then cd into the workspace, run npm ci, and ask your agent to make a demo.
 Choose Instant/Deep, Legacy/New and a channel. Run npm run demo -- --help for commands.
 Video recording additionally needs Playwright Chromium, ffmpeg and ffprobe.
 This command copies local files. It does not install dependencies or start a browser.`);
@@ -46,7 +46,7 @@ This command copies local files. It does not install dependencies or start a bro
     await rm(destination, { recursive: true, force: true });
     throw error;
   }
-  console.log(`Created ${destination}\n\nNext:\n  cd ${JSON.stringify(args[0])}\n  npm ci\n  npm run demo -- --help\n\nOpen this folder in Codex or Claude. The demo skills are already installed locally.`);
+  console.log(`Created ${destination}\n\nNext:\n  cd ${JSON.stringify(args[0])}\n  npm ci\n  npm run demo -- --help\n\nOpen this folder in your coding agent. The demo skills are already installed locally.`);
 }
 
 void main().catch(error => { console.error(error.message); process.exitCode = 1; });
