@@ -1,0 +1,4 @@
+interface:
+  display_name: "PONY"
+  short_description: "Make sales demo videos from a company brief"
+  default_prompt: "Use $pony to make a sales demo for this company."

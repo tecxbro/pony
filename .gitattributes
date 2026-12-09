@@ -1,0 +1,4 @@
+# Preserve exported source bytes that are verified by the snapshot hashes.
+pony/assets/workspace/.agents/skills/photon-demo-creator/references/server-lifecycle.md -whitespace
+pony/assets/workspace/patches/imessage/conversation-layout.patch -whitespace
+pony/assets/workspace/src/outreach/publicFetch.ts -whitespace

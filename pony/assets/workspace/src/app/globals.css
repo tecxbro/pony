@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* The demo renderers style dark mode with a .dark class, never the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #142653;
+  --color-ink-2: #43557a;
+  --color-muted: #596a88;
+  --color-brand: #0742a0;
+  --color-brand-hover: #06398c;
+  --color-line: #ebebeb;
+  --color-line-soft: #f0f0f0;
+  --color-tint: #eef2f9;
+  --color-wash: #f5f7fc;
+  --color-lane: #f7f8fb;
+  --color-cream: #f7f2e4;
+  --color-gold: #7d6200;
+  --color-track: #e6eaf7;
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-soft: cubic-bezier(0.77, 0, 0.175, 1);
+  --animate-rise: rise 420ms var(--ease-out-soft) both;
+  --animate-fade: fade 300ms var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { background: #fbfcfe; color: var(--color-ink); font-family: var(--font-sans); }
+::selection { background: #d7e2f6; }
+
+
+@keyframes pulse-dot { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); } 70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+@media (prefers-reduced-motion: reduce) { .rise-in, .pill-live::before { animation: none; } .btn:hover, .lift:hover { transform: none; } }
+
+/* Focus rings that match the brand, keyboard only. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 10px; }
+
+@layer components {
+.display { font-family: var(--font-display); letter-spacing: -0.035em; font-weight: 500; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.field {
+  width: 100%; border: 1px solid var(--color-line); border-radius: 12px; background: #fff; padding: 10px 12px;
+  font-size: 14px; line-height: 20px; color: var(--color-ink); transition: border-color 150ms, box-shadow 150ms;
+}
+.field:hover { border-color: #dfe3ea; }
+.field:focus { outline: none; border-color: #9fb4dc; box-shadow: 0 0 0 4px #eef2f9; }
+.field::placeholder { color: #8391a8; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: background 200ms, border-color 200ms, color 200ms, transform 250ms var(--ease-out-soft), box-shadow 250ms; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--color-brand); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(7, 66, 160, 0.4), 0 10px 22px -12px rgba(7, 66, 160, 0.7); }
+.btn-primary:hover { background: var(--color-brand-hover); }
+.btn-quiet { background: #fff; color: var(--color-ink); border: 1px solid rgba(20, 38, 83, 0.09); box-shadow: 0 1px 2px rgba(20, 38, 83, 0.05); }
+.btn-quiet:hover { border-color: rgba(20, 38, 83, 0.16); }
+.btn-ghost { color: var(--color-ink-2); font-weight: 500; }
+.btn-ghost:hover { background: var(--color-wash); color: var(--color-ink); transform: none; }
+.btn:disabled { opacity: 0.55; pointer-events: none; }
+/* A quiet button that fills blue when its row is pointed at (Send queue). */
+.row-go { background: #fff; color: var(--color-ink); border: 1px solid rgba(20, 38, 83, 0.10); box-shadow: 0 1px 2px rgba(20, 38, 83, 0.05); }
+.group:hover .row-go, .row-go[data-on] { background: var(--color-brand); border-color: var(--color-brand); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px -12px rgba(7, 66, 160, 0.7); }
+
+.card { background: #fff; border: 1px solid rgba(20, 38, 83, 0.06); border-radius: 22px; box-shadow: 0 1px 2px rgba(20, 38, 83, 0.04), 0 18px 40px -28px rgba(20, 38, 83, 0.3); }
+.lift { transition: transform 350ms var(--ease-out-soft), box-shadow 350ms; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(20, 38, 83, 0.06), 0 24px 48px -22px rgba(20, 38, 83, 0.38); }
+.row { transition: background 200ms; border-radius: 14px; }
+.row:hover { background: #f6f8fc; }
+
+/* Segmented control: a tinted track with a raised white pill for the active option. */
+.seg { display: inline-flex; gap: 2px; padding: 4px; border-radius: 13px; background: #eef2f9; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg > * { flex: none; white-space: nowrap; padding: 6px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--color-ink-2); transition: background 250ms, color 250ms, box-shadow 250ms; }
+.seg > *:hover { color: var(--color-ink); }
+.seg > [aria-current], .seg > [aria-selected="true"], .seg > [data-on] { background: #fff; color: var(--color-ink); box-shadow: 0 1px 2px rgba(20, 38, 83, 0.10), 0 4px 10px -6px rgba(20, 38, 83, 0.25); }
+
+/* Status pills: one per prospect. */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #f2f5fa; color: #596a88; }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #c7d2e5; }
+.pill-opened { background: #eef4ff; color: #1d4ed8; } .pill-opened::before { background: #60a5fa; }
+.pill-watched { background: #fff7e6; color: #9a5b00; } .pill-watched::before { background: #f59e0b; }
+.pill-clicked, .pill-live { background: #ecfdf5; color: #047857; } .pill-clicked::before, .pill-live::before { background: #10b981; }
+.pill-live::before { animation: pulse-dot 2.2s infinite; }
+.pill-sent { background: #f2f5fa; color: #43557a; } .pill-sent::before { background: #94a3b8; }
+
+/* Logo tile: white, hairline, soft shadow. */
+.tile { flex: none; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border: 1px solid rgba(20, 38, 83, 0.07); box-shadow: 0 1px 2px rgba(20, 38, 83, 0.06); }
+
+/* Lists rise in one after another: give each item style={{ "--i": index }}. */
+.rise-in { animation: rise 600ms var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 45ms); }
+
+.skeleton { background: linear-gradient(90deg, #f1f3f7 0%, #f8f9fb 50%, #f1f3f7 100%); background-size: 200% 100%; animation: var(--animate-shimmer); border-radius: 8px; }
+}
+
+/* The Demo Studio phone, restyled for the CRM. */
+.st-phone { padding: 8px; border-radius: 52px; background: #0b0b0c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 40px 80px -30px rgba(20, 38, 83, 0.45), 0 0 0 1px #e3e6ec; flex: none; }
+.st-phone-glass { position: relative; overflow: hidden; border-radius: 44px; background: #fff; clip-path: inset(0 round 44px); isolation: isolate; transform: translateZ(0); }
+.st-phone [data-playback-bar] { display: none !important; }
+.st-phone-empty { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--color-muted); font-size: 14px; text-align: center; padding: 24px; }
+
+/* iMessage/SMS: the thread fades out under the name capsule instead of colliding with it (like iOS's blurred header). */
+.st-phone :is([data-channel="imessage"], [data-channel="sms"]) [data-slot="message-list"] {
+  /* Clean edges: hidden under the name capsule, and faded out before it reaches the message bar. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 132px, #000 150px, #000 calc(100% - 90px), transparent calc(100% - 76px));
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 132px, #000 150px, #000 calc(100% - 90px), transparent calc(100% - 76px));
+}
+.st-phone :is([data-channel="imessage"], [data-channel="sms"]) [data-slot="message-list-content"] {
+  padding-top: 72px;
+}
+
+/* Bubbles in the Paper board's flat colours (iOS's own top-to-bottom gradient read as washed out up top). */
+.st-phone [data-im-platform="ios"] {
+  --im-blue-top: #0088ff; --im-blue-bottom: #0088ff;
+  --im-green-top: #34c759; --im-green-bottom: #34c759;
+  --im-gray-top: #e9e9ea; --im-gray-bottom: #e9e9ea;
+}
+/* A long name never spills out of the contact capsule. */
+.st-phone [data-slot="title"] [data-slot="name"] { display: inline-block; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* No scrollbars inside the phone, live or exported. */
+.st-phone * { scrollbar-width: none; }
+.st-phone *::-webkit-scrollbar { display: none; }

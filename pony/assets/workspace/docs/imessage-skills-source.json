@@ -1,0 +1,67 @@
+{
+  "repository": "https://github.com/tecxbro/imessagedemo",
+  "commit": "807e86e03e4a7e95ae6954b4a8c4dd5e031854bc",
+  "skills": [
+    "create-imessage-sheet-app",
+    "make-imessage-demo",
+    "photon-demo-creator",
+    "record-imessage-demo",
+    "recreate-apple-pay",
+    "recreate-imessage-sheet-motion"
+  ],
+  "files": {
+    ".agents/skills/create-imessage-sheet-app/SKILL.md": "e3c1f2e7260147bda12866a98a05699c2338f206d165e30e6d7f58ddec60047d",
+    ".agents/skills/create-imessage-sheet-app/agents/openai.yaml": "f02c691d10d4b554807ebefac0bb575be0d9e66c8f4317933ecbb53cd11242fb",
+    ".agents/skills/make-imessage-demo/SKILL.md": "907e86888268464f3aa7d80efa5a8425ea0e7483949c9f9e6233421484823d85",
+    ".agents/skills/make-imessage-demo/agents/openai.yaml": "fa727281892975fd7483a4f5bcb60ec55013f7e3536b8a633622f1aeadc50a50",
+    ".agents/skills/photon-demo-creator/SKILL.md": "b7f2618e0fa243ce02cf25b3cbb7650ce1e929b60fd0bcecb18f6a797d8b4bef",
+    ".agents/skills/photon-demo-creator/agents/openai.yaml": "ec4b8c9e2a2dc6a76ae2d1fbbab1bce5ec9871760999d47d767e17b2b5a62aa3",
+    ".agents/skills/photon-demo-creator/references/adding-categories.md": "9358564fb2535aec3b863f3d191607f023997c8530a1bfd9b4b1e480f62fd97d",
+    ".agents/skills/photon-demo-creator/references/company-analysis.md": "5be8858644a346a86a195791ccac45638b93cda91d09900c2e276602b9c71bdf",
+    ".agents/skills/photon-demo-creator/references/conversation-design.md": "c6b56dbda0ca7b2153700e2497bd43bb38080d8b062c6b1a0423f02110a361a9",
+    ".agents/skills/photon-demo-creator/references/health.md": "3cd1927b874513b476a791385056fd0fb8ba1262d3fe530120c2ba7b810faee8",
+    ".agents/skills/photon-demo-creator/references/html-renderer.md": "62d3f7f77c1dac03040754029d4ae81c288dbaaf07bbaf8cd66e427623fda907",
+    ".agents/skills/photon-demo-creator/references/server-lifecycle.md": "7da8dce378f268e09cc10da3671e4a7bc1c2ea0a8fa557a2863165c5ff7160d7",
+    ".agents/skills/photon-demo-creator/references/sites-apple-pay.md": "d90fcbd963593d3d436b0206ad4fca86bdbae9d0c7175899df862c707bb0d648",
+    ".agents/skills/photon-demo-creator/references/travel.md": "d2228e7fceec6ab3bec99768f4ca65d9beb4bccd94089906acb477c08dbd76f5",
+    ".agents/skills/photon-demo-creator/references/video.md": "eae9e9ef9fa5230b3359c1d041f074fc321d487d1f0b3255bce32549f46eaac5",
+    ".agents/skills/record-imessage-demo/SKILL.md": "a8307e128147de7c7a0315f8517fd856417d62f9f010abb80f68ebf7aaed1cc0",
+    ".agents/skills/record-imessage-demo/agents/openai.yaml": "fae4fd845accb4c72d4724885f9c6e30a44a8b67575a952ba4f23ad8104d0e42",
+    ".agents/skills/record-imessage-demo/scripts/record-demo.mjs": "b1882ba3b519ab4e9ef75834818df11e50011c217f51778acf6c6c673c89c35e",
+    ".agents/skills/recreate-apple-pay/SKILL.md": "5b53c1495a35284cddb64d24c622f871bce17b42923b83cf16938f4ea916056d",
+    ".agents/skills/recreate-imessage-sheet-motion/SKILL.md": "4db33f5cbfca2ec945a50d1a5b8c0dc3a78cfcc5296e7c0f43a772555976657e",
+    ".agents/skills/recreate-imessage-sheet-motion/agents/openai.yaml": "f44a46458718dcb92621a3576b238b740053a66aba5fc9fede752b0850159e48"
+  },
+  "supportFiles": {
+    "docs/imessage-sheet-apps.md": "96fae10e17d0b77c113afa5bfb890b3b045948bd8302875ef4404eb51c085e27",
+    "examples/sheet-app/actionless.plan.json": "be7679f0eee1246a9b3367fe1c418764ab9538baea61e72ae0ca29ce37688a03",
+    "examples/sheet-app/actionful.plan.json": "2e94a45978d7894ef8256c8ca9e17fad8b4b2cc7a5d919d2d283775c5d7df655",
+    "docs/agent-bootstrap.md": "9fca0f0b3044453aaad55878eba9eea46f84bb6bf8fdbdd439ebb324c7e55528",
+    "docs/ios-feature-coverage.md": "406c393769f14857de58e23d6a078b3d5366bd4d512e85fb227c7c1afe0802bb",
+    "examples/ios-poll.flow.json": "a3c3b094fea2a4081224442fcb4ab82b5109fe057702e72d07305c38b8efb7a8",
+    "examples/ios-tapback-interaction.flow.json": "8a2f9736892b0de1c798c5bf69734db952fd0ab50e3fd78fbbc11edf93c4a467",
+    "examples/typing-reactions.flow.json": "26cdcc68e3e9b63d0d9a43743e308b97e3a86d0b1f02dd74b47c926937e93bba",
+    "docs/company-demo-review.md": "c3cf6286e6948935218ffb1a3805898a54c44fe95f63b741ceceb053af4b9fe5",
+    "docs/ios-video.md": "fb833dc016d74d07e7199b4d3a542874a3da106f64d4ea0a5285d028e19eb176",
+    "examples/photon-checkout-apple-pay.flow.json": "d3272e6ecb70422ae9deaac4f5108124cf4bec5042a904f5a2d8f3f243b36ff1",
+    "examples/ios-poll-vote.flow.json": "92b10ea8f6b6ebcfbc3e17f125b3ada2141ef3ca2760e38912cca45cc186ecc6",
+    "examples/would-you-rather.flow.json": "45da2b99abcca4179abc5459323d3bd029f8410d16bd30cfe04b74b46f82eba5",
+    "docs/ios-poll.md": "406213dbc9b2313f2e1d1035ff2bb8634a4bb9fe0703c268c03377758002dfc1",
+    "examples/agent-walkover.flow.json": "6962a87971dcf4585793f4db3774f28207fd8f7762592e1d0a8d77fd4cf7356b",
+    "docs/photon-mini-apps.md": "99582fc854f28661dedee0e0d21e54fdb91eb7029b89e58fe30cde576e434b25",
+    "docs/sunday-tip-demo.md": "ac7d59cdccb6fe138be92e7f0525b1501b6f4438382f83b1a0d2439554f02bb5",
+    "docs/sunday-interactive-preview.md": "d88564958103b487f85e40cab31599661b5cb93e3e2d7616a96d997bea5e22de",
+    "patches/imessage/conversation-layout.patch": "438deae106ba5c090bbdb0a6ce212b311418b793d91ed9d0bbe196a240cf614e",
+    "src/cli/company-review.ts": "38b81c0caaa36b4c579ba117efa156345768eb04a82474ade242e887d8f0d899"
+  },
+  "retainedPonyFiles": [
+    "src/contracts/index.ts",
+    "src/cli/authoring.ts",
+    "docs/apple-pay-presentation.md",
+    "AGENTS.md"
+  ],
+  "unavailableSourceReferences": [
+    "artifacts/sheet-app-review/REPORT.md",
+    "artifacts/sheet-app-review-v2/REPORT.md"
+  ]
+}

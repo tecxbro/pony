@@ -1,0 +1,15 @@
+{
+  "company": { "name": "Example Studio", "url": "https://example.com", "category": "software", "icp": 7 },
+  "profile": {
+    "summary": "A fictional software company with a public setup guide.",
+    "pages": ["https://example.com/guide"],
+    "textSample": "The setup guide walks through each setup step."
+  },
+  "story": "A customer finds the setup guide and gets a useful next step.",
+  "lines": [
+    { "from": "customer", "text": "Where is the setup guide?" },
+    { "from": "business", "text": "Open the guide. It walks through each setup step.", "link": { "url": "https://example.com/guide", "title": "Setup guide" } },
+    { "from": "customer", "text": "Great, thanks." },
+    { "from": "business", "text": "You're welcome. Reply here if you get stuck." }
+  ]
+}

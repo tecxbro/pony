@@ -1,0 +1,11 @@
+{
+  "story": "A fictional customer asks where to find the browser setup guide.",
+  "channel": "imessage",
+  "style": "collab",
+  "lines": [
+    { "from": "customer", "text": "Where can I find the example guide, and can I read it in a browser?" },
+    { "from": "business", "text": "Here is the guide for this fictional example, with the setup steps in order.", "link": { "url": "https://example.com/guide", "title": "Example guide" } },
+    { "from": "customer", "text": "Thanks. I wanted the browser version so I could follow along on my laptop." },
+    { "from": "business", "text": "That is the browser guide. You can return to it as you follow the steps." }
+  ]
+}

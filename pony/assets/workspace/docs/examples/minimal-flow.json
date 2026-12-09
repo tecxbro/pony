@@ -1,0 +1,52 @@
+{
+  "id": "wiki-minimal",
+  "title": "Fictional studio question",
+  "platform": "ios",
+  "channel": "imessage",
+  "theme": "light",
+  "contact": {
+    "name": "Example Studio",
+    "initials": "ES"
+  },
+  "nowMs": 1790008860000,
+  "startAtMs": 0,
+  "draft": "",
+  "typing": false,
+  "screen": "conversation",
+  "messages": [
+    {
+      "id": "question",
+      "text": "What time do you open?",
+      "direction": "outgoing",
+      "atMs": 1000
+    },
+    {
+      "id": "answer",
+      "text": "This fictional example opens at 9 AM.",
+      "direction": "incoming",
+      "atMs": 3000
+    }
+  ],
+  "events": [
+    {
+      "type": "typing",
+      "atMs": 1500,
+      "typing": true
+    },
+    {
+      "type": "typing",
+      "atMs": 3000,
+      "typing": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "opening",
+      "atMs": 0
+    },
+    {
+      "id": "answer",
+      "atMs": 3000
+    }
+  ]
+}
